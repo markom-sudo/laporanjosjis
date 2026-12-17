@@ -91,7 +91,8 @@
   /* ====== DAFTAR HALAMAN: tambah satu baris untuk menambah tab ====== */
   var PAGES = [
     { id: 'penjualan', label: 'Penjualan', url: 'https://markom-sudo.github.io/Populasi/laporan.html' },
-    { id: 'tender',    label: 'Tender',    url: 'https://markom-sudo.github.io/tenderness/' }
+    { id: 'tender',    label: 'Tender',    url: 'https://markom-sudo.github.io/tenderness/' },
+    { id: 'rab',       label: 'Rencana Anggaran', url: 'https://markom-sudo.github.io/Rancangan-Anggaran/' }
   ];
   /* CSS yang disuntikkan ke halaman di dalam frame: tombol tema bawaan disembunyikan, karena tema diatur dari sini */
   var CSS_ANAK = '.themebtn{display:none !important;}';
@@ -172,7 +173,7 @@
     else { setTimeout(function () { $('gateMsg').textContent = 'Kata kunci salah.'; $('gateKey').select(); go.disabled = false; }, 800); }
   });
   $('btnKunci').addEventListener('click', function () {
-    try { sessionStorage.removeItem('portal_ok'); } catch (e) {}
+    try { sessionStorage.removeItem('portal_ok'); sessionStorage.removeItem('rab_sesi'); } catch (e) {}   // rab_sesi: login mode internal Rencana Anggaran
     Object.keys(frames).forEach(function (k) { frames[k].remove(); delete frames[k]; });
     tampilGate();
   });
